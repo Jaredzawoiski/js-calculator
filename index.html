@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JS Calculator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1a1a2e;
+      font-family: 'Courier New', monospace;
+    }
+    .calculator {
+      background: #16213e;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      width: 300px;
+    }
+    .display {
+      background: #0f3460;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: right;
+      margin-bottom: 16px;
+    }
+    .display .expr { color: #a0a0c0; font-size: 14px; min-height: 20px; }
+    .display .result { color: #e94560; font-size: 36px; font-weight: bold; word-break: break-all; }
+    .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    button {
+      padding: 18px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-family: 'Courier New', monospace;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.1s;
+    }
+    button:active { transform: scale(0.94); opacity: 0.8; }
+    .btn-num { background: #0f3460; color: #fff; }
+    .btn-op  { background: #e94560; color: #fff; }
+    .btn-eq  { background: #533483; color: #fff; }
+    .btn-clr { background: #533483; color: #fff; }
+    .span2   { grid-column: span 2; }
+  </style>
+</head>
+<body>
+<div class="calculator">
+  <div class="display">
+    <div class="expr" id="expr"></div>
+    <div class="result" id="result">0</div>
+  </div>
+  <div class="buttons">
+    <button class="btn-clr span2" onclick="clearAll()">AC</button>
+    <button class="btn-op" onclick="deleteLast()">⌫</button>
+    <button class="btn-op" onclick="appendOp('/')">÷</button>
+    <button class="btn-num" onclick="appendNum('7')">7</button>
+    <button class="btn-num" onclick="appendNum('8')">8</button>
+    <button class="btn-num" onclick="appendNum('9')">9</button>
+    <button class="btn-op" onclick="appendOp('*')">×</button>
+    <button class="btn-num" onclick="appendNum('4')">4</button>
+    <button class="btn-num" onclick="appendNum('5')">5</button>
+    <button class="btn-num" onclick="appendNum('6')">6</button>
+    <button class="btn-op" onclick="appendOp('-')">−</button>
+    <button class="btn-num" onclick="appendNum('1')">1</button>
+    <button class="btn-num" onclick="appendNum('2')">2</button>
+    <button class="btn-num" onclick="appendNum('3')">3</button>
+    <button class="btn-op" onclick="appendOp('+')">+</button>
+    <button class="btn-num span2" onclick="appendNum('0')">0</button>
+    <button class="btn-num" onclick="appendNum('.')">.</button>
+    <button class="btn-eq" onclick="calculate()">=</button>
+  </div>
+</div>
+<script>
+  let expression = '';
+  function updateDisplay() {
+    document.getElementById('expr').textContent = expression;
+  }
+  function appendNum(n) {
+    expression += n;
+    document.getElementById('result').textContent = expression;
+    updateDisplay();
+  }
+  function appendOp(op) {
+    if (expression === '') return;
+    expression += op;
+    document.getElementById('result').textContent = expression;
+    updateDisplay();
+  }
+  function clearAll() {
+    expression = '';
+    document.getElementById('result').textContent = '0';
+    document.getElementById('expr').textContent = '';
+  }
+  function deleteLast() {
+    expression = expression.slice(0, -1);
+    document.getElementById('result').textContent = expression || '0';
+    updateDisplay();
+  }
+  function calculate() {
+    try {
+      const result = Function('"use strict"; return (' + expression + ')')();
+      document.getElementById('expr').textContent = expression + ' =';
+      document.getElementById('result').textContent = result;
+      expression = String(result);
+    } catch {
+      document.getElementById('result').textContent = 'Error';
+      expression = '';
+    }
+  }
+</script>
+</body>
+</html>
